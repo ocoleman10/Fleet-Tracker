@@ -35,15 +35,41 @@ jobs:
       - name: Type check
         run: mypy
 
-      - name: Run tests with branch coverage
-        # TEMPORARY: skip when there are no tests yet (pytest exits with code 5).
-        # Replace this whole block with `run: pytest` in the first PR that adds a test.
+      - name: Privacy and security scan (PCAT)
+        env:
+          PCAT_REPO: https://github.com/ocoleman10/Privacy-Controls-Assessment-Tool.git
+          PCAT_COMMIT: 7d1e68fc6944eb1c674e13dbb3cc9bb77c97558f # pinned: upgrade on purpose
+        run: |
+          git clone --quiet "$PCAT_REPO" "$RUNNER_TEMP/pcat"
+          git -C "$RUNNER_TEMP/pcat" checkout --quiet "$PCAT_COMMIT"
+          python "$RUNNER_TEMP/pcat/cli.py" . --fail-on low
+
+      # TEMPORARY: pytest exits with code 5 when there are no tests yet.
+      # Delete this step and the two `if:` lines below in the first PR that adds a test.
+      - name: Check for tests
+        id: tests
         run: |
           set +e
           pytest --collect-only -q --no-cov > /dev/null
           if [ "$?" -eq 5 ]; then
-            echo "No tests yet; allowed until the first feature PR."
-            exit 0
+            echo "No tests yet; test and mutation steps skipped."
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=true" >> "$GITHUB_OUTPUT"
           fi
-          set -e
-          pytest
+
+      - name: Run tests with branch coverage
+        if: steps.tests.outputs.found == 'true'
+        run: pytest
+
+      - name: Mutation testing
+        if: steps.tests.outputs.found == 'true'
+        run: |
+          mutmut run
+          survivors="$(mutmut results)"
+          if [ -n "$survivors" ]; then
+            echo "$survivors"
+            echo "::error::Mutants survived. Add tests (usually a missing boundary) to kill them."
+            exit 1
+          fi
+          echo "All mutants killed."

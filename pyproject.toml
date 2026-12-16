@@ -33,6 +33,15 @@ select = [
 [tool.ruff.lint.mccabe]
 max-complexity = 5
 
+[tool.ruff.lint.pylint]
+max-args = 4
+max-statements = 15
+
+[tool.mutmut]
+source_paths = ["src/"]
+pytest_add_cli_args_test_selection = ["tests/"]
+pytest_add_cli_args = ["--no-cov"]  # coverage is enforced in its own CI step
+
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["PLR2004"]  # literal values are the point of a test
 
