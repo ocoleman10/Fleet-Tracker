@@ -1,0 +1,42 @@
+[project]
+name = "fleet-tracker"
+version = "0.1.0"
+description = "Live map of Air France, Qatar Airways and Lufthansa flights"
+requires-python = ">=3.13"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "--cov=fleet_tracker --cov-branch --cov-report=term-missing"
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",  # pycodestyle: PEP 8 style
+    "F",       # pyflakes: unused imports, undefined names
+    "I",       # import sorting
+    "N",       # PEP 8 naming
+    "B",       # bugbear: likely bugs
+    "UP",      # modern Python syntax
+    "SIM",     # simplifiable code
+    "C90",     # McCabe complexity
+    "PL",      # pylint rules, incl. magic numbers and too many arguments
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 5
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["PLR2004"]  # literal values are the point of a test
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+mypy_path = "src"
