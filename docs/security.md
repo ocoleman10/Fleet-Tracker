@@ -4,7 +4,7 @@ Mapped to [OWASP Top 10:2025](https://owasp.org/Top10/). ✅ met · 🟡 partial
 
 | ID | Rule | OWASP | Where | Proof | Status |
 | --- | --- | --- | --- | --- | --- |
-| S1 | No secrets in code or git | A07 | all | PCAT in CI, GitHub push protection | ✅ |
+| S1 | No secrets in code or git | A07 | all | PCAT action in CI, GitHub push protection | ✅ |
 | S2 | Never log secrets or tokens | A09 | F1 | log-capture test | ⬜ |
 | S3 | Parameterized SQL only | A05 | F1 | ruff S608 | 🟡 |
 | S4 | Validate OpenSky data before storing | A05 | F1 | BVA tests | ⬜ |
@@ -18,7 +18,7 @@ Mapped to [OWASP Top 10:2025](https://owasp.org/Top10/). ✅ met · 🟡 partial
 | S12 | No debug mode or stack traces | A10 | online | forced-500 test | ⬜ |
 | S13 | Rate limit the API | A06 | online | 429 test | ⬜ |
 | S14 | Pinned deps, vuln-scanned | A03 | all | exact pins, Dependabot alerts | ✅ |
-| S15 | Hardened CI | A03 | CI | read-only token, GitHub-owned actions only | ✅ |
+| S15 | Hardened CI | A03 | CI | read-only token, GitHub-owned actions plus our own PCAT action only, Dependabot bumps | ✅ |
 | S16 | Database never exposed | A01 | online | Fly config | ⬜ |
 | S17 | Spend caps (Fly, OpenSky credits) | A06 | F1, online | billing alert, F1.7 | ⬜ |
 | S18 | Never fetch visitor-supplied URLs or paths | A01 | all | no such input | ✅ |

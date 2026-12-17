@@ -1,0 +1,8 @@
+# Opens a PR when a newer version of an action in our workflows is released,
+# including PCAT. Each bump has to pass CI before it can merge.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
