@@ -17,6 +17,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # Runs before our own Python setup: the action sets up Python for itself,
+      # and our setup-python step below then sets it for the rest of the job.
+      - name: Privacy and security scan (PCAT)
+        uses: ocoleman10/Privacy-Controls-Assessment-Tool@v1.1.0
+        with:
+          path: .
+          fail-on: low
+
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
@@ -34,15 +42,6 @@ jobs:
 
       - name: Type check
         run: mypy
-
-      - name: Privacy and security scan (PCAT)
-        env:
-          PCAT_REPO: https://github.com/ocoleman10/Privacy-Controls-Assessment-Tool.git
-          PCAT_COMMIT: 5bea59a84ba4227d018f3eeaa3810c562d1d571d # pinned: upgrade on purpose
-        run: |
-          git clone --quiet "$PCAT_REPO" "$RUNNER_TEMP/pcat"
-          git -C "$RUNNER_TEMP/pcat" checkout --quiet "$PCAT_COMMIT"
-          python "$RUNNER_TEMP/pcat/cli.py" . --fail-on low
 
       # TEMPORARY: pytest exits with code 5 when there are no tests yet.
       # Delete this step and the two `if:` lines below in the first PR that adds a test.
