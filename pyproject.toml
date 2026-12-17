@@ -28,6 +28,7 @@ select = [
     "SIM",     # simplifiable code
     "C90",     # McCabe complexity
     "PL",      # pylint rules, incl. magic numbers and too many arguments
+    "S",       # bandit security rules: SQL injection, eval, unsafe calls (docs/security.md)
 ]
 
 [tool.ruff.lint.mccabe]
@@ -43,7 +44,10 @@ pytest_add_cli_args_test_selection = ["tests/"]
 pytest_add_cli_args = ["--no-cov"]  # coverage is enforced in its own CI step
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["PLR2004"]  # literal values are the point of a test
+"tests/**" = [
+    "PLR2004",  # literal values are the point of a test
+    "S101",     # pytest uses plain assert
+]
 
 [tool.mypy]
 strict = true

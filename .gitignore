@@ -9,3 +9,4 @@ Standards/
 .mypy_cache/
 .ruff_cache/
 mutants/
+CLAUDE.md
