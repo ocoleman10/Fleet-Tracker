@@ -38,7 +38,7 @@ jobs:
       - name: Privacy and security scan (PCAT)
         env:
           PCAT_REPO: https://github.com/ocoleman10/Privacy-Controls-Assessment-Tool.git
-          PCAT_COMMIT: 7d1e68fc6944eb1c674e13dbb3cc9bb77c97558f # pinned: upgrade on purpose
+          PCAT_COMMIT: 5bea59a84ba4227d018f3eeaa3810c562d1d571d # pinned: upgrade on purpose
         run: |
           git clone --quiet "$PCAT_REPO" "$RUNNER_TEMP/pcat"
           git -C "$RUNNER_TEMP/pcat" checkout --quiet "$PCAT_COMMIT"
