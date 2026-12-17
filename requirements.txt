@@ -1,2 +1,1 @@
-httpx==0.28.1
-python-dotenv==1.1.1
+# Runtime dependencies. Each one is added in the commit whose code first needs it.
