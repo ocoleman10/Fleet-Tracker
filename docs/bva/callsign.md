@@ -26,7 +26,7 @@ Tracked is `{AFR, QTR, DLH}` unless a case says otherwise.
 
 | # | State under test | Callsign | Tracked | Expected | Criteria | Implemented |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | No callsign sent | `None` | default | `None` | S4 | ⬜ |
+| 1 | No callsign sent | `None` | default | `None` | S4 | ✅ |
 | 2 | Empty callsign | `""` | default | `None` | S4 | ⬜ |
 | 3 | Only spaces | `"        "` | default | `None` | F1.2 | ⬜ |
 | 4 | Designator with nothing after it | `"DLH"` | default | `None` | F1.1 | ⬜ |
