@@ -28,7 +28,7 @@ The system polls the OpenSky Network for live aircraft positions and keeps
 only flights from tracked airlines.
 
 - **F1.1** A callsign is tracked when its first three characters match a tracked
-  designator and at least one character follows them.
+  designator and the next character is a digit from 0 to 9, e.g. `DLH4AB`.
 - **F1.2** Leading and trailing whitespace in a callsign is ignored.
 - **F1.3** Matching ignores letter case, e.g. `dlh4ab` is Lufthansa.
 - **F1.4** An aircraft with no position (missing latitude or longitude) is

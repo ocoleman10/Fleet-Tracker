@@ -1,0 +1,11 @@
+from fleet_tracker.callsign import airline_of
+
+TRACKED = {"AFR", "QTR", "DLH"}
+
+
+def test_airline_of_none_returns_none() -> None:
+    assert airline_of(None, TRACKED) is None
+
+
+def test_airline_of_empty_string_returns_none() -> None:
+    assert airline_of("", TRACKED) is None
