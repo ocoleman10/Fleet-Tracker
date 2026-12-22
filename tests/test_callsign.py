@@ -37,3 +37,7 @@ def test_airline_of_leading_spaces_highest_digit_returns_airline() -> None:
 
 def test_airline_of_lowercase_returns_airline() -> None:
     assert airline_of("dlh4ab", TRACKED) == "DLH"
+
+
+def test_airline_of_mixed_case_returns_airline() -> None:
+    assert airline_of("Qtr8", TRACKED) == "QTR"
