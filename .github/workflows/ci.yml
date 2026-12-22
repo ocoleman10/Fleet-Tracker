@@ -43,26 +43,10 @@ jobs:
       - name: Type check
         run: mypy
 
-      # TEMPORARY: pytest exits with code 5 when there are no tests yet.
-      # Delete this step and the two `if:` lines below in the first PR that adds a test.
-      - name: Check for tests
-        id: tests
-        run: |
-          set +e
-          pytest --collect-only -q --no-cov > /dev/null
-          if [ "$?" -eq 5 ]; then
-            echo "No tests yet; test and mutation steps skipped."
-            echo "found=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "found=true" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Run tests with branch coverage
-        if: steps.tests.outputs.found == 'true'
         run: pytest
 
       - name: Mutation testing
-        if: steps.tests.outputs.found == 'true'
         run: |
           mutmut run
           survivors="$(mutmut results)"

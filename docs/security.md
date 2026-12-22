@@ -7,7 +7,7 @@ Mapped to [OWASP Top 10:2025](https://owasp.org/Top10/). ✅ met · 🟡 partial
 | S1 | No secrets in code or git | A07 | all | PCAT action in CI, GitHub push protection | ✅ |
 | S2 | Never log secrets or tokens | A09 | F1 | log-capture test | ⬜ |
 | S3 | Parameterized SQL only | A05 | F1 | ruff S608 | 🟡 |
-| S4 | Validate OpenSky data before storing | A05 | F1 | BVA tests | ⬜ |
+| S4 | Validate OpenSky data before storing | A05 | F1 | callsign BVA TC1, TC2, TC12 (positions still to do) | 🟡 |
 | S5 | Render OpenSky text as text, not HTML | A05 | F2, F3 | `<script>` callsign test | ⬜ |
 | S6 | API returns only needed fields | A01 | F2 | response keys test | ⬜ |
 | S7 | Serve only `static/` | A02 | F2 | `/.env`, `/.git` → 404 test | ⬜ |
