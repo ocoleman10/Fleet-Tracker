@@ -58,3 +58,7 @@ def test_airline_of_last_designator_letter_differs_returns_none() -> None:
 
 def test_airline_of_designator_not_at_start_returns_none() -> None:
     assert airline_of("XDLH4", TRACKED) is None
+
+
+def test_airline_of_nothing_tracked_returns_none() -> None:
+    assert airline_of("DLH4AB", set()) is None
