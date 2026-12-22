@@ -17,3 +17,7 @@ def test_airline_of_only_spaces_returns_none() -> None:
 
 def test_airline_of_designator_only_returns_none() -> None:
     assert airline_of("DLH", TRACKED) is None
+
+
+def test_airline_of_designator_then_lowest_digit_returns_airline() -> None:
+    assert airline_of("DLH0", TRACKED) == "DLH"
