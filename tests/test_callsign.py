@@ -33,3 +33,7 @@ def test_airline_of_designator_then_only_spaces_returns_none() -> None:
 
 def test_airline_of_leading_spaces_highest_digit_returns_airline() -> None:
     assert airline_of("  QTR9", TRACKED) == "QTR"
+
+
+def test_airline_of_lowercase_returns_airline() -> None:
+    assert airline_of("dlh4ab", TRACKED) == "DLH"
