@@ -29,3 +29,7 @@ def test_airline_of_opensky_padding_returns_airline() -> None:
 
 def test_airline_of_designator_then_only_spaces_returns_none() -> None:
     assert airline_of("DLH     ", TRACKED) is None
+
+
+def test_airline_of_leading_spaces_highest_digit_returns_airline() -> None:
+    assert airline_of("  QTR9", TRACKED) == "QTR"

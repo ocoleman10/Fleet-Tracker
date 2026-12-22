@@ -33,7 +33,7 @@ Tracked is `{AFR, QTR, DLH}` unless a case says otherwise.
 | 5 | Shortest tracked callsign, lowest digit | `"DLH0"` | default | `"DLH"` | F1.1 | ✅ |
 | 6 | OpenSky padding | `"AFR1234 "` | default | `"AFR"` | F1.2 | ✅ |
 | 7 | Designator then only spaces | `"DLH     "` | default | `None` | F1.1, F1.2 | ✅ |
-| 8 | Leading spaces, highest digit | `"  QTR9"` | default | `"QTR"` | F1.2 | ⬜ |
+| 8 | Leading spaces, highest digit | `"  QTR9"` | default | `"QTR"` | F1.2 | ✅ |
 | 9 | Lowercase | `"dlh4ab"` | default | `"DLH"` | F1.3 | ⬜ |
 | 10 | Mixed case | `"Qtr8"` | default | `"QTR"` | F1.3 | ⬜ |
 | 11 | Letter after the designator | `"DLHX4"` | default | `None` | F1.1 | ⬜ |
