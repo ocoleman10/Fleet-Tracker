@@ -39,7 +39,7 @@ Tracked is `{AFR, QTR, DLH}` unless a case says otherwise.
 | 11 | Letter after the designator | `"DLHX4"` | default | `None` | F1.1 | ✅ |
 | 12 | Non-ASCII digit after the designator | `"DLH٣"` | default | `None` | F1.1, S4 | ✅ |
 | 13 | Last designator letter differs | `"DLX4AB"` | default | `None` | F1.1 | ✅ |
-| 14 | Designator not at the start | `"XDLH4"` | default | `None` | F1.1 | ⬜ |
+| 14 | Designator not at the start | `"XDLH4"` | default | `None` | F1.1 | ✅ |
 | 15 | Nothing tracked | `"DLH4AB"` | `{}` | `None` | F1.1 | ⬜ |
 | 16 | One airline tracked, callsign is another | `"AFR1234"` | `{DLH}` | `None` | F1.1 | ⬜ |
 
