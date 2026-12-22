@@ -9,3 +9,7 @@ def test_airline_of_none_returns_none() -> None:
 
 def test_airline_of_empty_string_returns_none() -> None:
     assert airline_of("", TRACKED) is None
+
+
+def test_airline_of_only_spaces_returns_none() -> None:
+    assert airline_of("        ", TRACKED) is None

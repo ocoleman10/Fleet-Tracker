@@ -28,7 +28,7 @@ Tracked is `{AFR, QTR, DLH}` unless a case says otherwise.
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | No callsign sent | `None` | default | `None` | S4 | ✅ |
 | 2 | Empty callsign | `""` | default | `None` | S4 | ✅ |
-| 3 | Only spaces | `"        "` | default | `None` | F1.2 | ⬜ |
+| 3 | Only spaces | `"        "` | default | `None` | F1.2 | ✅ |
 | 4 | Designator with nothing after it | `"DLH"` | default | `None` | F1.1 | ⬜ |
 | 5 | Shortest tracked callsign, lowest digit | `"DLH0"` | default | `"DLH"` | F1.1 | ⬜ |
 | 6 | OpenSky padding | `"AFR1234 "` | default | `"AFR"` | F1.2 | ⬜ |
