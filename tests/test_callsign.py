@@ -50,3 +50,7 @@ def test_airline_of_letter_after_designator_returns_none() -> None:
 def test_airline_of_non_ascii_digit_returns_none() -> None:
     # "\u0663" is ARABIC-INDIC DIGIT THREE: str.isdigit() accepts it, F1.1 must not
     assert airline_of("DLH\u0663", TRACKED) is None
+
+
+def test_airline_of_last_designator_letter_differs_returns_none() -> None:
+    assert airline_of("DLX4AB", TRACKED) is None
