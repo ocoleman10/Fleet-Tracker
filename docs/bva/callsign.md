@@ -36,7 +36,7 @@ Tracked is `{AFR, QTR, DLH}` unless a case says otherwise.
 | 8 | Leading spaces, highest digit | `"  QTR9"` | default | `"QTR"` | F1.2 | ✅ |
 | 9 | Lowercase | `"dlh4ab"` | default | `"DLH"` | F1.3 | ✅ |
 | 10 | Mixed case | `"Qtr8"` | default | `"QTR"` | F1.3 | ✅ |
-| 11 | Letter after the designator | `"DLHX4"` | default | `None` | F1.1 | ⬜ |
+| 11 | Letter after the designator | `"DLHX4"` | default | `None` | F1.1 | ✅ |
 | 12 | Non-ASCII digit after the designator | `"DLH٣"` | default | `None` | F1.1, S4 | ⬜ |
 | 13 | Last designator letter differs | `"DLX4AB"` | default | `None` | F1.1 | ⬜ |
 | 14 | Designator not at the start | `"XDLH4"` | default | `None` | F1.1 | ⬜ |

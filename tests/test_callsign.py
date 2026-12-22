@@ -41,3 +41,7 @@ def test_airline_of_lowercase_returns_airline() -> None:
 
 def test_airline_of_mixed_case_returns_airline() -> None:
     assert airline_of("Qtr8", TRACKED) == "QTR"
+
+
+def test_airline_of_letter_after_designator_returns_none() -> None:
+    assert airline_of("DLHX4", TRACKED) is None
