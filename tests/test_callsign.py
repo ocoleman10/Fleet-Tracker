@@ -21,3 +21,7 @@ def test_airline_of_designator_only_returns_none() -> None:
 
 def test_airline_of_designator_then_lowest_digit_returns_airline() -> None:
     assert airline_of("DLH0", TRACKED) == "DLH"
+
+
+def test_airline_of_opensky_padding_returns_airline() -> None:
+    assert airline_of("AFR1234 ", TRACKED) == "AFR"
